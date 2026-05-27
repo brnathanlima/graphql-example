@@ -52,3 +52,19 @@ func (c *Category) GetAll() ([]Category, error) {
 
 	return categories, nil
 }
+
+func (c *Category) FindByCourseID(courseID string) (Category, error) {
+	row := c.db.QueryRow(`
+		SELECT categories.id, categories.name, categories.description
+		FROM categories
+		JOIN courses ON courses.category_id = categories.id
+		WHERE courses.id = $1
+	`, courseID)
+
+	var category Category
+	if err := row.Scan(&category.ID, &category.Name, &category.Description); err != nil {
+		return Category{}, err
+	}
+
+	return category, nil
+}

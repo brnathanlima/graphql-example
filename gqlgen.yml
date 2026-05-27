@@ -167,10 +167,10 @@ autobind:
 models:
   Category:
     model:
-      - github.com/brnathanlima/gqlgen/graphql/model.Category
+      - example/graph/model.Category
   Course:
     model:
-      - github.com/brnathanlima/gqlgen/graphql/model.Course
+      - example/graph/model.Course
   ID:
     model:
       - github.com/99designs/gqlgen/graphql.ID
